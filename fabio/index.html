@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width,initial-scale=1" />
+	<title>Exemplo - Fabio</title>
+	<style>
+		:root{--bg:#0f1724;--card:#0b1220;--accent:#06b6d4;--muted:#94a3b8;color-scheme:dark}
+		html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Arial,Helvetica,sans-serif;background:linear-gradient(180deg,#071024 0%,#081226 100%);color:#e6eef8}
+		.wrap{max-width:900px;margin:36px auto;padding:24px}
+		header{display:flex;align-items:center;justify-content:space-between}
+		h1{margin:0;font-size:1.4rem}
+		nav a{color:var(--muted);text-decoration:none;margin-left:16px}
+		.hero{background:rgba(255,255,255,0.02);padding:20px;border-radius:10px;margin-top:18px}
+		.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:18px}
+		.card{background:rgba(255,255,255,0.02);padding:16px;border-radius:8px}
+		.btn{display:inline-block;background:var(--accent);color:#022  ;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600}
+		footer{margin-top:22px;color:var(--muted);font-size:0.9rem}
+		form input,form textarea{width:100%;padding:8px;margin-top:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:inherit}
+	</style>
+</head>
+<body>
+	<div class="wrap">
+		<header>
+			<h1>Olá — página de exemplo (Fabio)</h1>
+			<nav>
+				<a href="#sobre">Sobre</a>
+				<a href="#contato">Contato</a>
+			</nav>
+		</header>
+
+		<section class="hero" id="sobre">
+			<p>Este é um template simples que você pode editar. Inclui estrutura HTML, CSS básico e um pequeno script para interatividade.</p>
+			<p><a class="btn" href="#contato" id="open-contact">Enviar mensagem</a></p>
+		</section>
+
+		<div class="grid">
+			<div class="card">
+				<h3>Recursos</h3>
+				<ul>
+					<li>Layout responsivo</li>
+					<li>Estilos modernos</li>
+					<li>Formulário funcional (exemplo)</li>
+				</ul>
+			</div>
+			<div class="card">
+				<h3>Como usar</h3>
+				<p>Abra este arquivo no navegador (duplo clique) e edite conforme precisar. Salve e recarregue para ver mudanças.</p>
+			</div>
+		</div>
+
+		<section class="card" id="contato" style="margin-top:18px">
+			<h3>Contato</h3>
+			<form id="contactForm">
+				<label>Nome</label>
+				<input type="text" id="name" placeholder="Seu nome" required />
+				<label>Email</label>
+				<input type="email" id="email" placeholder="seu@exemplo.com" required />
+				<label>Mensagem</label>
+				<textarea id="message" rows="4" placeholder="Escreva aqui..."></textarea>
+				<div style="margin-top:10px">
+					<button type="submit" class="btn">Enviar</button>
+				</div>
+			</form>
+			<p id="status" style="margin-top:10px;color:var(--muted)"></p>
+		</section>
+
+		<footer>
+			Modelo criado para testes — personalize como quiser.
+		</footer>
+	</div>
+
+	<script>
+		document.getElementById('open-contact').addEventListener('click', function(e){e.preventDefault();document.getElementById('contato').scrollIntoView({behavior:'smooth'});});
+		document.getElementById('contactForm').addEventListener('submit', function(e){
+			e.preventDefault();
+			const name = document.getElementById('name').value.trim();
+			const email = document.getElementById('email').value.trim();
+			const msg = document.getElementById('message').value.trim();
+			const status = document.getElementById('status');
+			if(!name||!email){status.textContent='Preencha nome e email.';return}
+			status.textContent='Mensagem enviada (simulada). Obrigado, '+name+'!';
+			this.reset();
+		});
+	</script>
+</body>
+</html>
